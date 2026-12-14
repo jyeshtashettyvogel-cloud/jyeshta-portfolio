@@ -1,0 +1,217 @@
+:root {
+  --rust: #b7410e;
+  --rust-dark: #8f3109;
+  --blue: #1f3a5f;
+  --blue-light: #3b6ea5;
+  --bg: #fbf8f4;
+  --bg-alt: #eef3f8;
+  --text: #1c2430;
+  --muted: #55606e;
+  --white: #ffffff;
+  --radius: 10px;
+  --max: 1060px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a { color: var(--blue-light); }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--rust);
+  outline-offset: 3px;
+}
+
+.container { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+.narrow { max-width: 720px; }
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--rust);
+  color: var(--white);
+  padding: 0.5rem 1rem;
+  z-index: 20;
+}
+.skip-link:focus { left: 0; }
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--blue);
+  color: var(--white);
+  border-bottom: 4px solid var(--rust);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.name { margin: 0; font-size: 1.4rem; line-height: 1.2; }
+.role { margin: 0; font-size: 0.9rem; color: #cfdcec; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+  color: var(--white);
+  padding: 4.5rem 0;
+}
+.hero-tagline { font-size: clamp(1.5rem, 4vw, 2.4rem); line-height: 1.3; max-width: 760px; margin: 0 0 1.75rem; font-weight: 700; }
+.hero-tagline span { color: #ffb48a; }
+
+.button {
+  display: inline-block;
+  background: var(--rust);
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.75rem 1.4rem;
+  border-radius: var(--radius);
+  transition: background 0.2s;
+}
+.button:hover { background: var(--rust-dark); }
+
+/* Sections */
+.section { padding: 4rem 0; }
+.section-alt { background: var(--bg-alt); }
+.section h1, .section h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.8rem;
+  color: var(--blue);
+}
+.section h1::after, .section h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: 0.4rem;
+  background: var(--rust);
+  border-radius: 2px;
+}
+
+/* About with portrait */
+.about-layout { display: flex; align-items: center; gap: 2.5rem; }
+.about-text { flex: 1; min-width: 0; }
+.portrait {
+  width: 280px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid var(--white);
+  box-shadow: 0 0 0 4px var(--rust), 0 8px 20px rgba(28, 36, 48, 0.18);
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .about-layout { flex-direction: column; text-align: left; gap: 1.5rem; }
+  .portrait { width: 200px; height: 200px; }
+}
+
+.about-name { font-size: 2.2rem !important; }
+.about-title { margin: 0 0 1.25rem; font-size: 1.15rem; font-weight: 600; color: var(--rust); }
+
+/* Skills */
+.skills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.skills li {
+  background: var(--white);
+  border: 1px solid #c9d6e6;
+  border-left: 4px solid var(--rust);
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+}
+
+/* Project cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+.card {
+  background: var(--white);
+  border: 1px solid #e3dcd2;
+  border-top: 5px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(28, 36, 48, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(28, 36, 48, 0.12); }
+.card-featured {
+  grid-column: 1 / -1;
+  background: #fff4ec;
+  border-color: var(--rust);
+  border-top: 5px solid var(--rust);
+  box-shadow: 0 4px 16px rgba(183, 65, 14, 0.18);
+}
+.card-featured .card-tag {
+  display: inline-block;
+  background: var(--rust);
+  color: var(--white);
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+}
+.card-featured h3 { color: var(--rust-dark); font-size: 1.4rem; }
+.card-tag { margin: 0 0 0.5rem; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rust); }
+.card h3 { margin: 0 0 0.6rem; color: var(--blue); }
+.card p:last-child { margin-bottom: 0; color: var(--muted); }
+
+/* Footer */
+.site-footer { background: var(--blue); color: #cfdcec; text-align: center; padding: 1.5rem 0; border-top: 4px solid var(--rust); }
+.site-footer p { margin: 0; }
+
+/* Scroll reveal (only active when JS adds .js) */
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s, transform 0.6s; }
+.js .reveal.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { transition: none; opacity: 1; transform: none; }
+  .card, .button { transition: none; }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .hero { padding: 3rem 0; }
+  .section { padding: 3rem 0; }
+}
+
+/* Bold rust About band */
+#about {
+  background: #c4501a;
+  color: var(--white);
+  padding: 5rem 0;
+}
+#about .about-layout { max-width: 1280px; gap: 4rem; }
+#about .about-text { font-size: 1.15rem; }
+#about h1 { color: var(--white); }
+#about h1::after { background: var(--white); }
+#about .about-name { font-size: 2.8rem !important; }
+#about .about-title { color: #fff0e6; font-size: 1.3rem; }
+#about strong { color: var(--white); }
+#about .portrait {
+  width: 340px;
+  height: 340px;
+  border-color: var(--white);
+  box-shadow: 0 0 0 4px #ffb48a, 0 10px 28px rgba(0, 0, 0, 0.3);
+}
+@media (max-width: 640px) {
+  #about { padding: 3rem 0; }
+  #about .about-layout { gap: 1.5rem; }
+  #about .portrait { width: 220px; height: 220px; }
+  #about .about-name { font-size: 2.1rem !important; }
+}
+
+.card-featured .button { margin-top: 0.25rem; }
+.card-featured p:has(.button) { margin-bottom: 0; }
