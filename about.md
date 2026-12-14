@@ -6,7 +6,7 @@ I'm a **Production Technology Expert** and seasoned **program leader**, with a t
 
 ## What Drives Me
 
-I'm fascinated by leadership practices in traditional engineering companies, and by how those practices evolve over time. My guiding goal is simple: **efficiency and joy**. The best organizations achieve both, and I believe they reinforce each other.
+I'm passionate about leadership practices in engineering companies, and by how those practices evolve over time and across geographies. I am fascinated by how leadership can be taught in a structured way to engineers much like science and math is. My guiding goal is simple: **efficiency and joy**. The best organizations achieve both, and I believe they reinforce each other.
 
 ## What I Do
 
