@@ -78,6 +78,23 @@
       <div class="container narrow">
         <h2>Contact</h2>
         <p>Interested in leadership, transformation, or the book? I'd be glad to hear from you.</p>
+        <form id="contact-form" class="contact-form">
+          <label for="interest">I'm interested in</label>
+          <select id="interest" name="interest" required>
+            <option value="" selected disabled>Select an interest</option>
+            <option>Leadership Coach</option>
+            <option>Technology Consultation</option>
+            <option>Program Management</option>
+          </select>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+          <button class="button" type="submit">Send enquiry</button>
+          <p id="form-status" role="status"></p>
+        </form>
         <p><a class="button" href="mailto:jyeshtashettyvogel@gmail.com">jyeshtashettyvogel@gmail.com</a></p>
       </div>
     </section>
