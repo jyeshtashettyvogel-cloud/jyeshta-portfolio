@@ -276,29 +276,3 @@ a:focus-visible, button:focus-visible {
 .theme-toggle:hover { background: var(--bg-alt); }
 [data-theme="dark"] .theme-toggle { background: #1d2634; color: var(--text); }
 [data-theme="dark"] .theme-toggle:hover { background: #26324a; }
-
-/* Contact form */
-.contact-form { display: grid; gap: 0.5rem; margin: 1.5rem 0; }
-.contact-form label { font-weight: 600; margin-top: 0.5rem; }
-.contact-form select,
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  font: inherit;
-  color: var(--text);
-  background: var(--white);
-  border: 1px solid #9fb0c6;
-  border-radius: var(--radius);
-  padding: 0.65rem 0.8rem;
-}
-.contact-form select:focus-visible,
-.contact-form input:focus-visible,
-.contact-form textarea:focus-visible {
-  outline: 3px solid var(--rust);
-  outline-offset: 2px;
-}
-.contact-form .button { justify-self: start; margin-top: 1rem; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
-#form-status { margin: 0.5rem 0 0; color: var(--muted); min-height: 1.5em; }
-[data-theme="dark"] .contact-form select,
-[data-theme="dark"] .contact-form input,
-[data-theme="dark"] .contact-form textarea { background: #1d2634; border-color: #33415a; }

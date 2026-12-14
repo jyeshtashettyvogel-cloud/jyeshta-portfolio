@@ -42,16 +42,3 @@ themeToggle.addEventListener('click', () => {
   localStorage.setItem('theme', next);
   applyTheme(next);
 });
-
-// Contact form: opens the visitor's email app with the enquiry filled in
-const contactForm = document.getElementById('contact-form');
-const formStatus = document.getElementById('form-status');
-
-contactForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const data = new FormData(contactForm);
-  const subject = `Enquiry: ${data.get('interest')}`;
-  const body = `Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`;
-  window.location.href = `mailto:jyeshtashettyvogel@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  formStatus.textContent = 'Opening your email app to send this enquiry...';
-});
