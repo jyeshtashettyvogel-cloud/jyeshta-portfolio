@@ -20,25 +20,3 @@ if ('IntersectionObserver' in window) {
 } else {
   revealTargets.forEach((el) => el.classList.add('visible'));
 }
-
-// Dark mode toggle: respects saved choice, otherwise the system preference
-const themeToggle = document.querySelector('.theme-toggle');
-const root = document.documentElement;
-const savedTheme = localStorage.getItem('theme');
-const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-function applyTheme(theme) {
-  const isDark = theme === 'dark';
-  if (isDark) root.setAttribute('data-theme', 'dark');
-  else root.removeAttribute('data-theme');
-  themeToggle.setAttribute('aria-pressed', String(isDark));
-  themeToggle.textContent = isDark ? 'Light mode' : 'Dark mode';
-}
-
-applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
-
-themeToggle.addEventListener('click', () => {
-  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('theme', next);
-  applyTheme(next);
-});
